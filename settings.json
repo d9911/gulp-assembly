@@ -1,0 +1,5 @@
+"path-autocomplete.pathMappings": {
+  "@img":"${folder}/src/img",//alians for images
+  "@scss":"${folder}/src/scss",//alians for scss
+  "@js":"${folder}/src/js",//alians for js
+},

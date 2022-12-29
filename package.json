@@ -1,0 +1,13 @@
+{
+  "name": "freelancer",
+  "version": "1.0.0",
+  "description": "",
+  "main": "gulpfile.js",
+  "type": "module",
+  "scripts": {
+    "test": "gulp"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
