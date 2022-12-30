@@ -8,6 +8,7 @@ import autoprefixer from 'gulp-autoprefixer'; // Добавление вендо
 //endor prefix adding, cross-browser layout
 import groupCssMediaQueries from 'gulp-group-css-media-queries'; // Групировка медиа запросов
 // media requests grouping
+import postcss from'gulp-postcss';
 
 const sass = gulpSass(dartSass);
 
@@ -39,6 +40,7 @@ export const scss = () => {
     .pipe(sourcemaps.write('./')) //куда положить рамаметр положения scss файла
     // Раскомментировать если нужен не сжатый дубль файла стилей
     // uncomment next row if uncompressed css will be needed
+    // .pipe(postcss())
     .pipe(app.gulp.dest(app.path.build.css))
     .pipe(app.plugins.if(app.isBuild, cleanCss()))
     .pipe(app.plugins.rename({

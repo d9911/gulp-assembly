@@ -10,7 +10,7 @@ export const html = () => {
       })))
     // .pipe(app.plugins.fileInclude())
     .pipe(pug({
-      basedir:app.path.build.html,
+      basedir:app.path.buildFolder,
       doctype: 'html',
       encoding:'utf8',
       // Cжатие HTML файла
@@ -35,4 +35,4 @@ export const html = () => {
     ))
     .pipe(app.gulp.dest(app.path.build.html))
     .pipe(app.plugins.browserSync.stream());
-}
+} 

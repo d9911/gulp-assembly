@@ -32,7 +32,7 @@ import {php} from "./gulp/tasks/php.js";
 import {phpmailer} from "./gulp/tasks/php-mailer.js";
 import { sgrid} from "./gulp/tasks/smartgrid.js";
 
-function watcher() {
+ function watcher() {
   // gulp.series(html, ftp) - for each case to automatically load changes
   gulp.watch(path.watch.files, copy);
   gulp.watch(path.watch.html, html);//gulp.series(html,ftp) // чтобы заливать сразу на сервер
