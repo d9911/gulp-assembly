@@ -8,7 +8,7 @@ import autoprefixer from 'gulp-autoprefixer'; // Добавление вендо
 //endor prefix adding, cross-browser layout
 import groupCssMediaQueries from 'gulp-group-css-media-queries'; // Групировка медиа запросов
 // media requests grouping
-import postcss from'gulp-postcss';
+// import postcss from'gulp-postcss';
 
 const sass = gulpSass(dartSass);
 

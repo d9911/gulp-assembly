@@ -1,0 +1,19 @@
+extends ../includes/base.pug
+
+block meta
+  meta(name="description" content="Making furniture to order")
+block title
+  title
+    | Изготовление мебели на заказ
+block styles
+  link(rel="stylesheet" href='css/index.css')
+  
+
+  //- различие в том что одно встроится а другое нет
+  //- include /public/css/index.css
+block content
+  .index Привет мир
+  //- include ../partials/introduction
+  //- include ../partials/howToUse
+  //- include ../partials/introductionExamples
+  //- include ../partials/whyRemoveBg
