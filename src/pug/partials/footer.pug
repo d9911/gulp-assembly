@@ -1,0 +1,23 @@
+footer 
+  .f__container
+    .f__align_center.f__col
+      .title_xs( field='title') Свяжитесь с нами
+      .text_s( field='text')
+        .contacts
+          | +7 (918) 38-83-503
+          br
+          | massiv93@mail.ru
+        br
+      .f__sociallinks
+        .f__sociallinks_wrapper
+          .f__sociallinks_item
+            a(href='https://www.instagram.com/massiv93.ru' target='_blank')
+              //- include ../../public/icon/instagram.svg
+              include /icon/instagram.svg
+          .f__sociallinks_item
+            a(href='https://t.me/massiv93' target='_blank')
+              //- include ../../public/icon/telegram.svg
+              include /icon/telegram.svg
+
+
+      .f__rights #{(new Date()).getFullYear()} Все права защищены

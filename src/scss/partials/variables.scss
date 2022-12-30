@@ -1,0 +1,42 @@
+$color-text-h1: #e2e2e2;
+$color-footer-background-color: #f0f0f0;
+$color-cherry: #b68759;
+$color-oak:#b68759;
+$color-wenge:#83563e;
+$color-wenge2:#8c5335;
+$color-walnut:#654321;
+$color-walnut2:#6e4318;
+$color-dark-cherry: #45322e;
+$color-wenge-oak: #48302b;
+// 320 px — Мобильные устройства (портретная ориентация);
+// 480 px — Мобильные устройства (альбомная ориентация);
+// 600 px — Небольшие планшеты;
+// 768 px — Планшеты (портретная ориентация);
+// 1024 px — Планшеты (альбомная ориентация)/Нетбуки;
+// 1280 px и более — PC.
+@media  screen, print, (min-width: 1280px) {
+$max-width-content: calc(100vw - 80px);
+$title_xs__font-size: 42px;
+}
+
+@media screen and (min-width: 1024px) and (max-width: 1279px) {
+  $max-width-content: calc(100vw - 60px);
+  $title_xs__font-size: 38px;
+}
+
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+  $max-width-content: calc(100vw - 40px);
+  $title_xs__font-size: 34px;
+}
+
+@media screen and (min-width: 416px) and (max-width: 767px) {
+  $max-width-content: calc(100vw - 20px);
+  $title_xs__font-size: 30px;
+}
+
+@media screen and (max-width: 415px) {
+  $max-width-content: calc(100vw - 10px);
+  $title_xs__font-size: 26px;
+}
+
+

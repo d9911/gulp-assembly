@@ -1,14 +1,7 @@
-@font-face{
-	font-family: Manttulda Philliph;
+@font-face {
+	font-family: icons;
 	font-display: swap;
-	src: url("../fonts/Manttulda Philliph.woff2") format("woff2"), url("../fonts/Manttulda Philliph.woff") format("woff");
-	font-weight: 400;
-	font-style: normal;
-}
-@font-face{
-	font-family: Manttulda Philliph Italic;
-	font-display: swap;
-	src: url("../fonts/Manttulda Philliph Italic.woff2") format("woff2"), url("../fonts/Manttulda Philliph Italic.woff") format("woff");
+	src: url("../fonts/icons.woff2") format("woff2"), url("../fonts/icons.woff") format("woff");
 	font-weight: 400;
 	font-style: normal;
 }

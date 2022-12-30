@@ -1,0 +1,30 @@
+
+footer {
+  background-color: $color-footer-background-color;
+  padding-top: 60px;
+  padding-bottom: 30px;
+}
+
+.f__container {
+  box-sizing: content-box;
+  max-width: $max-width-content;
+  margin: 0 auto 0 auto;
+}
+
+.f__align_center {
+  text-align: center;
+}
+
+.f__col {
+  display: inline;
+  float: left;
+  margin-left: 20px;
+  margin-right: 20px;
+  width: 100%;
+}
+
+
+.contacts {
+  font-weight: 400
+}
+

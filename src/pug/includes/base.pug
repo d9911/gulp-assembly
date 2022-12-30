@@ -1,0 +1,25 @@
+include ../mixins/metaViewport
+block vars
+doctype html
+// ░▒▓█ █▓▒░
+// ░▒█☻ ☻█▒░
+// ░▒▓█ █▓▒░
+html(lang="ru")
+  head
+    block meta
+      //- meta(name='description' content='Производство мебели из натурального дерева')
+      +metaViewport
+    block title
+
+    block links
+      link(rel='canonical' href='http://massiv93.ru/')
+      link(rel='shortcut icon' href='./../favicon.ico' type='image/x-icon')
+    block styles
+  //- body(class=base.pageClass)
+  body
+    main.main
+      include ../partials/header
+      .content-wrap
+        block content
+      include ../partials/footer
+    script(type="module" src="../../js/index.min.js" async)

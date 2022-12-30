@@ -4,5 +4,6 @@ node_modules/
 srcOrdist/
 farm_vest/*
 build/*
-dist/*
+dist
+srcTest
 
