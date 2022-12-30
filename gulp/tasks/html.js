@@ -1,5 +1,6 @@
 import webpHtmlNosvg from "gulp-webp-html-nosvg";
 import pug from "gulp-pug";
+
 export const html = () => {
   return app.gulp.src(app.path.src.html)
     .pipe(app.plugins.plumber(

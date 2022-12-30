@@ -2,6 +2,7 @@ node_modules/
 .vscode*
 
 srcOrdist/
-farm_vest/
-build/
+farm_vest/*
+build/*
+dist/*
 
