@@ -3,3 +3,22 @@
   "@scss":"${folder}/src/scss",//alians for scss
   "@js":"${folder}/src/js",//alians for js
 },
+
+не нужны!!
+{
+"devDependencies": {
+  "js-datepicker": "^5.18.0",
+  "lightgallery": "^2.4.0",
+  "mixitup": "^3.3.1",
+  "number": "latest",
+  "rellax": "^1.12.1",
+  "sortablejs": "^1.15.0",
+ "vanilla-lazyload": "^17.8.1",
+"version": "latest",
+
+},
+"dependencies": {
+  "normalize.css": "^8.0.1",
+  "nouislider": "^15.5.1"
+}
+}
