@@ -2,23 +2,26 @@ extends layout/base
 
 block content
   section.hero
-    .container
-      h1= site.title
-      p= site.description + ': from sources to a deployable folder with one command.'
-      .hero__code
-        code#install npm ci && npm run dev
-        button(type="button" data-copy="#install") Copy
-
-  section.section#features
-    .container
-      h2 Features
-      .cards
-        each item in site.features
-          article.card
-            svg.card__icon(aria-hidden="true")
-              use(href=`img/icons/icons.svg#${item.icon}`)
-            h3= item.title
-            p= item.text
+    .container.hero__grid
+      div
+        h1 Sources in, website out
+        p.hero__lead Gulp Assembly turns Pug, SCSS, JavaScript, images and fonts into a folder you can deploy.
+        .hero__code
+          code#install npm ci && npm run dev
+          button(type="button" data-copy="#install") Copy
+      .pipe(data-pipeline)
+        .pipe__bar
+          span npm run build
+          button.pipe__run(type="button" data-run) Run build
+        ol.pipe__list
+          each row in site.pipeline
+            li.pipe__row
+              svg.pipe__icon(aria-hidden="true")
+                use(href=`img/icons/icons.svg#${row.icon}`)
+              code.pipe__from= row.from
+              span.pipe__step= row.step
+              code.pipe__to= row.to
+        p.pipe__status(role="status" data-status) Press “Run build” to follow the files.
 
   section.section#commands
     .container

@@ -2,22 +2,80 @@
   "title": "Gulp Assembly",
   "description": "Gulp 5 starter for static and PHP sites",
   "repo": "https://github.com/d9911/gulp-assembly",
-  "features": [
-    { "icon": "layout", "title": "Pug → HTML", "text": "Layouts, includes and data from JSON. Images get a WebP source in build." },
-    { "icon": "palette", "title": "SCSS → CSS", "text": "Source maps in dev; autoprefixer, sorted media queries and minification in build." },
-    { "icon": "bolt", "title": "JavaScript", "text": "ES modules bundled by webpack and transpiled by Babel for your browserslist." },
-    { "icon": "image", "title": "Images and icons", "text": "sharp optimizes PNG and JPEG and writes WebP; SVG icons become one sprite." },
-    { "icon": "type", "title": "Fonts", "text": "Drop TTF or OTF files in and get WOFF2 with ready @font-face rules." },
-    { "icon": "upload", "title": "Delivery", "text": "ZIP archive, FTPS upload or GitHub Pages, one command each." }
-  ],
   "commands": [
-    ["npm run dev", "Build, watch and serve on port 3000"],
-    ["npm run build", "Production build in build/"],
-    ["npm run zip", "Build and pack into a ZIP"],
-    ["npm run deploy", "Build and upload over FTPS"],
-    ["npm run deployG", "Build and publish to GitHub Pages"],
-    ["npm run grid", "Generate the smart-grid SCSS mixins"],
-    ["npm run buildJSnoMinPhp", "Build with PHP files and a readable script.js"]
+    [
+      "npm run dev",
+      "Build, watch and serve on port 3000"
+    ],
+    [
+      "npm run build",
+      "Production build in build/"
+    ],
+    [
+      "npm run zip",
+      "Build and pack into a ZIP"
+    ],
+    [
+      "npm run deploy",
+      "Build and upload over FTPS"
+    ],
+    [
+      "npm run deployG",
+      "Build and publish to GitHub Pages"
+    ],
+    [
+      "npm run grid",
+      "Generate the smart-grid SCSS mixins"
+    ],
+    [
+      "npm run buildJSnoMinPhp",
+      "Build with PHP files and a readable script.js"
+    ]
   ],
-  "gallery": ["bathroom1", "bed1", "computer_desk", "ladder1", "refrigerator1", "sprout1"]
+  "gallery": [
+    "bathroom1",
+    "bed1",
+    "computer_desk",
+    "ladder1",
+    "refrigerator1",
+    "sprout1"
+  ],
+  "pipeline": [
+    {
+      "icon": "layout",
+      "from": "src/pug/*.pug",
+      "step": "Pug, JSON data",
+      "to": "build/*.html"
+    },
+    {
+      "icon": "palette",
+      "from": "src/scss/style.scss",
+      "step": "Sass, autoprefixer, minify",
+      "to": "build/css/style.min.css"
+    },
+    {
+      "icon": "bolt",
+      "from": "src/js/app.js",
+      "step": "webpack, Babel",
+      "to": "build/js/app.min.js"
+    },
+    {
+      "icon": "image",
+      "from": "src/img/*.png",
+      "step": "sharp",
+      "to": "build/img/*.webp"
+    },
+    {
+      "icon": "layout",
+      "from": "src/svgicons/*.svg",
+      "step": "SVG sprite",
+      "to": "build/img/icons/icons.svg"
+    },
+    {
+      "icon": "type",
+      "from": "src/fonts/*.ttf",
+      "step": "WOFF2, @font-face",
+      "to": "build/fonts/*.woff2"
+    }
+  ]
 }
