@@ -1,0 +1,15 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    meta(name="description" content=site.description)
+    title= site.title
+    link(rel="stylesheet" href="css/fonts.css")
+    link(rel="stylesheet" href="css/style.min.css")
+    script(src="js/app.min.js" defer)
+  body
+    include ../partials/header
+    main
+      block content
+    include ../partials/footer

@@ -1,2 +1,8 @@
-.header
- | "Content-Type"  я сверху
+header.header
+  .container.header__inner
+    a.header__logo(href="./")= site.title
+    nav.header__nav
+      a(href="#features") Features
+      a(href="#commands") Commands
+      a(href="#images") Images
+    button.header__theme(type="button" data-theme-toggle) Theme

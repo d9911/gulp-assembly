@@ -1,0 +1,16 @@
+@use 'variables' as *;
+
+.header {
+	position: sticky;
+	top: 0;
+	background: var(--bg);
+	border-bottom: 1px solid var(--surface);
+	&__inner { display: flex; align-items: center; gap: 1.5rem; padding-block: .75rem; }
+	&__logo { font-weight: 700; color: var(--text); text-decoration: none; margin-right: auto; }
+	&__nav {
+		display: flex;
+		gap: 1.25rem;
+		a { text-decoration: none; }
+		@media (max-width: $md) { display: none; }
+	}
+}

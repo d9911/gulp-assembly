@@ -1,38 +1,28 @@
-import webpHtmlNosvg from "gulp-webp-html-nosvg";
-import pug from "gulp-pug";
+import gulp from 'gulp';
+import pug from 'gulp-pug';
+import replace from 'gulp-replace';
+import { readFileSync } from 'node:fs';
+import { path } from '../config/path.js';
+import { bs, isBuild, onError } from '../config/env.js';
+
+// <img src="img/a.png"> -> <picture> with a WebP source (build only)
+const webpPicture = (html) =>
+	html.replace(
+		/<img\b[^>]*?\ssrc="(img\/[^"]+)\.(?:png|jpe?g)"[^>]*>/g,
+		(img, name) => `<picture><source srcset="${name}.webp" type="image/webp">${img}</picture>`,
+	);
 
 export const html = () => {
-  return app.gulp.src(app.path.src.html)
-    .pipe(app.plugins.plumber(
-      app.plugins.notify.onError({
-        title: "HTML",
-        message: "Error: <%= error.message %>"
-      })))
-    // .pipe(app.plugins.fileInclude())
-    .pipe(pug({
-      basedir:app.path.buildFolder,
-      doctype: 'html',
-      encoding:'utf8',
-      // Cжатие HTML файла
-      pretty: true,
-      // Показывать в терминале какой файл обработан
-      verbose: true
-    }))
-    .pipe(app.plugins.replace(/@img\//g, 'img/'))
-    .pipe(app.plugins.if(app.isBuild, webpHtmlNosvg()))
-    .pipe(app.plugins.if( //adds version of CSS only in Build mode, for client could see changes without dropping browser cash
-      app.isBuild, app.plugins.versionNumber({
-        'value': '%DT%',
-        'append': {
-          'key': '_v',
-          'cover': 0,
-          'to': ['css', 'js', ]
-        },
-        'output': {
-          'file': 'gulp/version.json'
-        }
-      })
-    ))
-    .pipe(app.gulp.dest(app.path.build.html))
-    .pipe(app.plugins.browserSync.stream());
-} 
+	const site = JSON.parse(readFileSync('./src/json/site.json', 'utf8'));
+	const version = Date.now();
+	return gulp
+		.src(path.src.html)
+		.pipe(onError('HTML'))
+		.pipe(pug({ pretty: true, data: { site, year: new Date().getFullYear() } }))
+		.pipe(replace(/@img\//g, 'img/'))
+		.pipe(replace(/<img\b[\s\S]*$/, (tail) => (isBuild ? webpPicture(tail) : tail)))
+		// cache busting for CSS and JS
+		.pipe(replace(/\.min\.(css|js)"/g, (m) => (isBuild ? `${m.slice(0, -1)}?v=${version}"` : m)))
+		.pipe(gulp.dest(path.build.html))
+		.pipe(bs.stream());
+};

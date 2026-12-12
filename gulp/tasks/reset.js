@@ -1,5 +1,4 @@
-// import del from "del";
 import { deleteAsync } from 'del';
-export const reset = () => {
-	return deleteAsync(app.path.clean);
-}
+import { path } from '../config/path.js';
+
+export const reset = () => deleteAsync(path.out);

@@ -1,13 +1,12 @@
-import { notify } from "browser-sync"
-export const server = (done) => {
-  app.plugins.browserSync.init({
-    server: {
-      baseDir: `${app.path.build.html}`
-    },
-    notify: false,
-    port: 3000,
-    // если включаем xammp(для работы с PHP), проект должен быть в папке htdocs и указываем конкретно
-    // proxy: "localhost/папка проекта/папка готовой сборки/"
-    // proxy: `localhost/${app.path.rootFolder}/${app.path.build.html}`
-  });
-}
+import { path } from '../config/path.js';
+import { bs } from '../config/env.js';
+
+export const server = () => {
+	bs.init({
+		server: { baseDir: path.build.html },
+		// For PHP run a local PHP server and use instead of `server`:
+		// proxy: 'localhost:8000',
+		notify: false,
+		port: 3000,
+	});
+};

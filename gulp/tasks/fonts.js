@@ -1,97 +1,23 @@
-import fs from 'fs'; //работа с файловой системой
-import fonter from 'gulp-fonter'; //otf to ttf
-import ttf2woff2 from 'gulp-ttf2woff2'; //ttf to woff
+import { glob, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { basename, extname } from 'node:path';
+import { Font, woff2 } from 'fonteditor-core';
+import { path } from '../config/path.js';
 
-export const otfToTtf = () => {
-  // Ищем файлы шрифтов .otf
-  return app.gulp.src(`${app.path.srcFolder}/fonts/*.otf`, {})
-    .pipe(app.plugins.plumber(
-      app.plugins.notify.onError({
-        title: "FONTS",
-        message: "Error: <%= error.message %>"
-      })))
-    // Конвертируем в .ttf
-    .pipe(fonter({
-      formats: ['ttf']
-    }))
-    // Выгружаем в исходную папку
-    .pipe(app.gulp.dest(`${app.path.srcFolder}/fonts/`))
-}
-export const ttfToWoff = () => {
-  // Ищем файлы шрифтов .ttf
-  return app.gulp.src(`${app.path.srcFolder}/fonts/*.ttf`, {})
-    .pipe(app.plugins.plumber(
-      app.plugins.notify.onError({
-        title: "FONTS",
-        message: "Error: <%= error.message %>"
-      })))
-    // Конвертируем в .woff
-    .pipe(fonter({
-      formats: ['woff']
-    }))
-    // Выгружаем в папку с результатом
-    .pipe(app.gulp.dest(`${app.path.build.fonts}`))
-    // Ищем файлы шрифтов .ttf
-    .pipe(app.gulp.src(`${app.path.srcFolder}/fonts/*.ttf`))
-    // Конвертируем в .woff2
-    .pipe(ttf2woff2())
-    // Выгружаем в папку с результатом
-    .pipe(app.gulp.dest(`${app.path.build.fonts}`))
-    // Ищем файлы шрифтов .woff и woff2
-    .pipe(app.gulp.src(`${app.path.srcFolder}/fonts/*.{woff,woff2}`))
-    // Выгружаем в папку с результатом
-    .pipe(app.gulp.dest(`${app.path.build.fonts}`));
-}
-export const fontsStyle = () => {
-  // Файл стилей подключения шрифтов
-  let fontsFile = `${app.path.srcFolder}/scss/fonts.scss`;
-  // Проверяем существуют ли файлы шрифтов
-  fs.readdir(app.path.build.fonts, function (err, fontsFiles) {
-    if (fontsFiles) {
-      // Проверяем существует ли файл стилей для подключения шрифтов
-      if (!fs.existsSync(fontsFile)) {
-        // Если файла нет, создаем его
-        fs.writeFile(fontsFile, '', cb);
-        let newFileOnly;
-        for (var i = 0; i < fontsFiles.length; i++) {
-          // Записываем подключения шрифтов в файл стилей
-          let fontFileName = fontsFiles[i].split('.')[0];
-          if (newFileOnly !== fontFileName) {
-            let fontName = fontFileName.split('-')[0] ? fontFileName.split('-')[0] : fontFileName;
-            let fontWeight = fontFileName.split('-')[1] ? fontFileName.split('-')[1] : fontFileName;
-            if (fontWeight.toLowerCase() === 'thin') {
-              fontWeight = 100;
-            } else if (fontWeight.toLowerCase() === 'extralight') {
-              fontWeight = 200;
-            } else if (fontWeight.toLowerCase() === 'light') {
-              fontWeight = 300;
-            } else if (fontWeight.toLowerCase() === 'medium') {
-              fontWeight = 500;
-            } else if (fontWeight.toLowerCase() === 'semibold') {
-              fontWeight = 600;
-            } else if (fontWeight.toLowerCase() === 'bold') {
-              fontWeight = 700;
-            } else if (fontWeight.toLowerCase() === 'extrabold' || fontWeight.toLowerCase() === 'heavy') {
-              fontWeight = 800;
-            } else if (fontWeight.toLowerCase() === 'black') {
-              fontWeight = 900;
-            } else {
-              fontWeight = 400;
-            }
-            fs.appendFile(fontsFile, `@font-face {\n\tfont-family: ${fontName};\n\tfont-display: swap;\n\tsrc: url("../fonts/${fontFileName}.woff2") format("woff2"), url("../fonts/${fontFileName}.woff") format("woff");\n\tfont-weight: ${fontWeight};\n\tfont-style: normal;\n}\r\n`, cb);
-            newFileOnly = fontFileName;
-          }
-        }
-      } else {
-        // Если файл есть, выводим сообщение
-        console.log("Файл scss/fonts.scss уже существует. Для обновления файла нужно его удалить!");
-      }
-    }else {
-      // Если шрифтов нет
-      // fs.unlink(fontsFile, cb)
-    }
-  });
+const weights = { thin: 100, extralight: 200, light: 300, regular: 400, medium: 500, semibold: 600, bold: 700, extrabold: 800, heavy: 800, black: 900 };
 
-  return app.gulp.src(`${app.path.srcFolder}`);
-  function cb() {}
-}
+// src/fonts/Name-Bold.ttf -> build/fonts/*.woff2 + build/css/fonts.css
+export const fonts = async () => {
+	const faces = [];
+	for await (const file of glob(path.src.fonts)) {
+		await woff2.init();
+		const type = extname(file).slice(1).toLowerCase();
+		const name = basename(file, extname(file));
+		const [family, weight = 'regular'] = name.split('-');
+		const data = Font.create(await readFile(file), { type }).write({ type: 'woff2' });
+		await mkdir(path.build.fonts, { recursive: true });
+		await writeFile(`${path.build.fonts}/${name}.woff2`, data);
+		faces.push(`@font-face {\n\tfont-family: "${family}";\n\tfont-weight: ${weights[weight.toLowerCase()] ?? 400};\n\tfont-display: swap;\n\tsrc: url("../fonts/${name}.woff2") format("woff2");\n}\n`);
+	}
+	await mkdir(path.build.css, { recursive: true });
+	await writeFile(`${path.build.css}/fonts.css`, faces.sort().join('\n'));
+};

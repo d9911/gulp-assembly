@@ -1,31 +1,28 @@
-import imagemin from "gulp-imagemin";
-import webp from 'gulp-webp';
+import { glob, mkdir, copyFile, stat } from 'node:fs/promises';
+import { dirname, extname, join, relative } from 'node:path';
+import sharp from 'sharp';
+import { path } from '../config/path.js';
+import { bs, isBuild } from '../config/env.js';
 
-export const images = () => {
-  return app.gulp.src(app.path.src.images)
-    .pipe(app.plugins.plumber(
-      app.plugins.notify.onError({
-        title: "IMAGES",
-        message: "Error: <%= error.message %>"
-      })))
-    .pipe(app.plugins.newer(app.path.build.images))
-    .pipe(app.plugins.if(app.isBuild, webp()))
-    .pipe(app.plugins.if(app.isBuild, app.gulp.dest(app.path.build.images)))
-    .pipe(app.plugins.if(app.isBuild, app.gulp.src(app.path.src.images)))
-    .pipe(app.plugins.if(app.isBuild, app.plugins.newer(app.path.build.images)))
-    .pipe(app.plugins.if(app.isBuild,
-      imagemin({
-        progressive: true,
-        svgoPlugins: [{
-          removeViewBox: false
-        }],
-        interlaced: true,
-        optimizationLevel: 3 // 0 to 7
-      })
-    ))
+const newer = async (from, to) => {
+	const target = await stat(to).catch(() => null);
+	return !target || (await stat(from)).mtimeMs > target.mtimeMs;
+};
 
-    .pipe(app.gulp.dest(app.path.build.images))
-    .pipe(app.gulp.src(app.path.src.svg))
-    .pipe(app.gulp.dest(app.path.build.images))
-    .pipe(app.plugins.browserSync.stream());
-}
+// Copies originals; in build also optimizes PNG/JPEG and adds WebP versions.
+export const images = async () => {
+	for await (const file of glob(path.src.images)) {
+		const target = join(path.build.images, relative('src/img', file));
+		if (!(await newer(file, target))) continue;
+		await mkdir(dirname(target), { recursive: true });
+		const ext = extname(file).toLowerCase();
+		if (isBuild && ['.png', '.jpg', '.jpeg'].includes(ext)) {
+			const image = sharp(file);
+			await (ext === '.png' ? image.clone().png({ compressionLevel: 9 }) : image.clone().jpeg({ quality: 82, mozjpeg: true })).toFile(target);
+			await image.clone().webp({ quality: 82 }).toFile(target.replace(/\.\w+$/, '.webp'));
+		} else {
+			await copyFile(file, target);
+		}
+	}
+	bs.reload();
+};

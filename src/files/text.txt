@@ -1,0 +1,1 @@
+Files placed in src/files are copied to build/files unchanged.

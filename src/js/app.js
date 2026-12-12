@@ -1,7 +1,5 @@
-import * as flsFunctions from "./modules/functions.js";
+import { initTheme } from './modules/theme.js';
+import { initCopy } from './modules/copy.js';
 
-flsFunctions.isWebp();
-
-
-// import Swiper, { Navigation, Pagination } from 'swiper';
-// const swiper = new Swiper();
+initTheme();
+initCopy();

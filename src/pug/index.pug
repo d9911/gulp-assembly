@@ -1,0 +1,42 @@
+extends layout/base
+
+block content
+  section.hero
+    .container
+      h1= site.title
+      p= site.description + ': from sources to a deployable folder with one command.'
+      .hero__code
+        code#install npm ci && npm run dev
+        button(type="button" data-copy="#install") Copy
+
+  section.section#features
+    .container
+      h2 Features
+      .cards
+        each item in site.features
+          article.card
+            svg.card__icon(aria-hidden="true")
+              use(href=`img/icons/icons.svg#${item.icon}`)
+            h3= item.title
+            p= item.text
+
+  section.section#commands
+    .container
+      h2 Commands
+      .table-wrap
+        table
+          tbody
+            each command in site.commands
+              tr
+                td: code= command[0]
+                td= command[1]
+
+  section.section#images
+    .container
+      h2 Image pipeline
+      p In the production build every picture below is served as WebP with a PNG fallback.
+      .gallery
+        each name in site.gallery
+          figure
+            img(src=`@img/${name}.png` alt=name.replace(/[_\d]+/g, ' ').trim() loading="lazy")
+            figcaption= name + '.png'

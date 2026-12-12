@@ -1,9 +1,11 @@
-node_modules/
-.vscode*
+/node_modules/
+/build/
+/dist/
+*.zip
+.env
+/src/scss/smart-grid.scss
 
-srcOrdist/
-farm_vest/*
-build/*
-dist
-srcTest
-
+.DS_Store
+._*
+.vscode/
+.idea/

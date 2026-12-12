@@ -1,16 +1,17 @@
-import { configFTP } from '../config/ftp.js';
-import vinylFTP from 'vinyl-ftp';
-import util from 'gulp-util';
+import { Client } from 'basic-ftp';
+import { configFTP, remoteDir } from '../config/ftp.js';
+import { path } from '../config/path.js';
 
-export const ftp = () => {
-	configFTP.log = util.log;
-	const ftpConnect = vinylFTP.create(configFTP);
-	return app.gulp.src(`${app.path.buildFolder}/**/*.*`, {})
-		.pipe(app.plugins.plumber(
-			app.plugins.notify.onError({
-				title: "FTP",
-				message: "Error: <%= error.message %>"
-			}))
-		)
-		.pipe(ftpConnect.dest(`/${app.path.ftp}/${app.path.rootFolder}`));
-}
+export const ftp = async () => {
+	if (!configFTP.host || !configFTP.user || !configFTP.password) {
+		throw new Error('Set FTP_HOST, FTP_USER and FTP_PASSWORD (see README).');
+	}
+	const client = new Client();
+	try {
+		await client.access(configFTP);
+		await client.ensureDir(remoteDir || `/${path.rootFolder}`);
+		await client.uploadFromDir(path.out);
+	} finally {
+		client.close();
+	}
+};

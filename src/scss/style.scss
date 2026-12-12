@@ -1,2 +1,3 @@
-@import 'partials/template';
-@import 'partials/gallery';
+@use 'partials/base';
+@use 'partials/header';
+@use 'partials/sections';
