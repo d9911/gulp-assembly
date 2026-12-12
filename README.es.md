@@ -44,6 +44,10 @@ Después abra [http://localhost:3000](http://localhost:3000).
 | `npm run buildJSnoMinPhp` | compila con archivos PHP y `script.js` sin minificar |
 | `npm run check` | comprueba las referencias locales del HTML generado |
 
+## Makefile y limpieza
+
+`make` muestra todas las órdenes. `make clean` elimina `node_modules`, `build/`, el ZIP y la rejilla generada. Sin `make`: `npm run clean`.
+
 ## Despliegue por FTP
 
 Defina las variables de entorno `FTP_HOST`, `FTP_USER`, `FTP_PASSWORD`; opcionalmente `FTP_DIR` y `FTP_SECURE=false` (FTP sin cifrar). No guarde contraseñas en el repositorio.

@@ -44,6 +44,10 @@ npm run dev
 | `npm run buildJSnoMinPhp` | сборка с PHP-файлами и неминифицированным `script.js` |
 | `npm run check` | проверка локальных ссылок в собранном HTML |
 
+## Makefile и очистка
+
+`make` показывает все команды. `make clean` удаляет `node_modules`, `build/`, ZIP и сгенерированную сетку. Без `make`: `npm run clean`.
+
 ## Загрузка по FTP
 
 Задайте переменные окружения `FTP_HOST`, `FTP_USER`, `FTP_PASSWORD`; при необходимости `FTP_DIR` и `FTP_SECURE=false` (обычный FTP). Не храните пароли в репозитории.

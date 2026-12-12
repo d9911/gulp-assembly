@@ -16,7 +16,8 @@
     "svgSprive": "gulp svgSprive --build",
     "grid": "gulp sgrid && sass-migrator division src/scss/smart-grid.scss",
     "buildJSnoMinPhp": "gulp buildJSnoMinPhp --build",
-    "check": "node .github/scripts/check-build.mjs"
+    "check": "node .github/scripts/check-build.mjs",
+    "clean": "node scripts/clean.mjs"
   },
   "author": "Denis Gutsuliak (https://d9911.org/)",
   "license": "GPL-3.0-only",

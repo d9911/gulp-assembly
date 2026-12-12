@@ -44,6 +44,10 @@ Then open [http://localhost:3000](http://localhost:3000).
 | `npm run buildJSnoMinPhp` | build with PHP files and an unminified `script.js` |
 | `npm run check` | check local references in the built HTML |
 
+## Makefile and cleanup
+
+`make` lists every command. `make clean` removes `node_modules`, `build/`, the ZIP and the generated grid. Without `make`: `npm run clean`.
+
 ## FTP deploy
 
 Set the environment variables `FTP_HOST`, `FTP_USER`, `FTP_PASSWORD`; optionally `FTP_DIR` and `FTP_SECURE=false` (plain FTP). Do not store passwords in the repository.
